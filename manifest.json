@@ -1,0 +1,23 @@
+{
+	"manifest_version": 1,
+	"name": "YouTube Title Grabber",
+	"version": "1.0.0",
+	"description": "Grab YouTube video titles from the current page.",
+	"permissions": ["activeTab", "tabs"],
+	"host_permissions": ["*://www.youtube.com/*", "*://youtube.com/*"],
+	"action": {
+		"default_title": "Grab YouTube Titles",
+		"default_popup": "popup.html"
+	},
+	"content_scripts": [
+		{
+			"matches": ["*://www.youtube.com/*", "*://youtube.com/*"],
+			"js": ["content-script.js"],
+			"run_at": "document_idle"
+		}
+	],
+	"icons": {
+		"48": "icons/icon-48.png",
+		"96": "icons/icon-96.png"
+	}
+}
